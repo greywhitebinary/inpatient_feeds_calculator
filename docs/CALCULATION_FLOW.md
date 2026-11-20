@@ -349,3 +349,33 @@ to a range.
 `.github/workflows/canary.yml` runs the same checks weekly against the
 *latest* releases instead of the pinned ones. It never gates a push: a red
 canary means "do not upgrade yet", not "main is broken".
+
+
+## Publishing a change to the live calculator
+
+The live calculator on Streamlit Community Cloud is built from `main`. A push
+to `main` is necessary to publish a change, but it is not always sufficient.
+When Streamlit Cloud receives a push it reruns the main script,
+`webapp/app.py`, and it can keep using the copy of every other module that the
+running app has already imported. A change to any file other than
+`webapp/app.py` may therefore stay invisible on the live site even though
+GitHub has it.
+
+This was confirmed on 2026-11-19. A one-line change to `webapp/ui_common.py`
+was pushed, and the live site kept serving the old markup for several minutes
+until the app was rebooted. BTF-Calc behaved the same way on the same day, and
+its `CONTEXT.md` records an earlier case from 2026-08-01 in which a stale
+module made a correct commit crash.
+
+After pushing a change that touches any file other than `webapp/app.py`:
+
+1. Open the live app while signed in to Streamlit as the owner.
+2. Choose **Manage app** at the bottom right, open the menu with the three
+   dots and choose **Reboot app**. The app is unavailable for about a minute.
+3. Reload the live site and check that the change is there. If text or markup
+   on screen does not match the source, suspect a stale module before
+   suspecting the change.
+
+A reboot does not reliably reinstall dependencies. Only a change to
+`webapp/requirements.txt` dependably triggers that, as BTF-Calc's notes also
+record.
