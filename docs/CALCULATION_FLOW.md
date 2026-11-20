@@ -304,6 +304,25 @@ identical between the repositories and must be changed in both:
 - `scripts/check_css_hooks.py`, where only the `STYLESHEET` path differs.
 - `.github/workflows/canary.yml`.
 
+The owner confirmed on 2026-11-19 that every Feed. Form. Flow. tool should
+share one visual identity. A change to how this tool looks or is laid out, such
+as the header, the input styling, the status colours or a pinned results
+summary, is therefore also a change for BTF-Calc, even when it touches none of
+the five items above. Record each such change in this section when it is made,
+with the files involved and enough detail to repeat it in BTF-Calc, and note
+whether BTF-Calc has received it yet.
+
+- **2026-11-19, title icon no longer flashes large while the page loads.** The
+  ENFit tubing SVG states only a `viewBox`, so until the stylesheet took effect
+  the browser drew it at the full width of the page (1000 by 535 px on a
+  1366 px screen). `render_record_title()` in `webapp/ui_common.py` now puts
+  `width="60" height="29"` on the `<img>` tag, which is the desktop size the
+  stylesheet gives it. They are HTML attributes and not an inline style, so the
+  `.record-title img` rules in `webapp/styles.css` still set the final size,
+  including the smaller phone size. The finished page is unchanged. BTF-Calc
+  received the same two attributes on the same day, on the `<img>` in
+  `render_record_header()` in its `app/record_header.py`.
+
 
 ## UI compatibility checks
 

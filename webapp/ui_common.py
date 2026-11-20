@@ -208,8 +208,17 @@ def render_record_title(record_label: str) -> None:
     icon_path = Path(__file__).parent / "assets" / "enteral-enfit-tubing.svg"
     icon = b64encode(icon_path.read_bytes()).decode("ascii")
     title = escape(record_label or "EN record")
+    # The width and height attributes give the browser a size to draw the icon
+    # at before styles.css takes effect. The SVG states only a viewBox, so
+    # without them the icon is drawn very large for a moment while the page
+    # loads. They are attributes rather than an inline style on purpose: any
+    # stylesheet rule overrides an attribute, so `.record-title img` in
+    # styles.css still sets the final size, including the smaller phone size.
+    # 60 by 29 is that rule's desktop size in pixels (2em by 0.95em of the
+    # 30 px title).
     st.markdown(
         f'<h1 class="record-title"><span class="record-title-food">🥕🥦</span><span>{title}</span><img src="data:image/svg+xml;base64,{icon}" '
+        'width="60" height="29" '
         'alt="Enteral tubing with purple ENFit connectors"><span>🫙</span><span>💧</span></h1>',
         unsafe_allow_html=True,
     )
