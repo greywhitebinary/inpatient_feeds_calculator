@@ -763,3 +763,66 @@ html {
         margin-right: 0.75rem;
     }
 }
+
+/* Icons that do not depend on a web font. Streamlit draws the arrows on
+   expanders and popovers, and the icons in the file uploader, as words
+   ("expand_more") that its Material Symbols font turns into pictures. Some
+   hospital computers block web fonts, and there the word itself was printed
+   over the label. These rules hide the word and draw the icon as an inline
+   SVG shape instead, so every computer shows the same icon.
+
+   The first rule covers every Streamlit icon: one with no shape below keeps
+   its font, but is clipped to its own box so it can never cover a label. Add
+   a shape here when the app starts using another icon. */
+[data-testid="stIconMaterial"] {
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary [data-testid="stIconMaterial"],
+[data-testid="stPopoverButton"] [data-testid="stIconMaterial"],
+[data-testid="stFileUploader"] button [data-testid="stIconMaterial"] {
+    width: 1rem;
+    height: 1rem;
+    font-size: 0 !important;
+}
+
+[data-testid="stExpander"] summary [data-testid="stIconMaterial"]::before,
+[data-testid="stPopoverButton"] [data-testid="stIconMaterial"]::before,
+[data-testid="stFileUploader"] button [data-testid="stIconMaterial"]::before {
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--icon-shape) center / contain no-repeat;
+    content: "";
+}
+
+[data-testid="stExpander"] summary {
+    --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+[data-testid="stExpander"] details[open] > summary,
+[data-testid="stPopoverButton"] {
+    --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+[data-testid="stPopoverButton"][aria-expanded="true"] {
+    --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E");
+}
+
+[data-testid="stFileUploader"] button {
+    --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 16V5M7 10l5-5 5 5M5 15v4h14v-4'/%3E%3C/svg%3E");
+}
+
+/* After a file is chosen, the upload button becomes a plus sign. */
+[data-testid="stFileUploader"] [data-testid="stFileChips"] button {
+    --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+/* Windows high-contrast mode replaces background colours, which would hide
+   the shapes. */
+@media (forced-colors: active) {
+    [data-testid="stIconMaterial"]::before {
+        forced-color-adjust: none;
+        background: CanvasText !important;
+    }
+}
