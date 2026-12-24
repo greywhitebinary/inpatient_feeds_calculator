@@ -52,11 +52,19 @@ jobs:
       - name: CSS hooks still exist in Streamlit
         run: python scripts/check_css_hooks.py
 
-      # --- Lint ---------------------------------------------------------
-      - name: Run ruff check
+      # --- Style: ADVISORY since 2026-12-23 -----------------------------
+      # ruff and black are not pinned, so each new release can bring rules that
+      # flag code nobody has touched. Most red runs came from that, and a red
+      # result that is usually about style teaches people to ignore red. With
+      # continue-on-error these steps still run and report, and a red run now
+      # means that something about the app itself needs attention.
+
+      - name: Style advice (ruff)
+        continue-on-error: true
         run: ruff check .
 
-      - name: Run black --check
+      - name: Style advice (black)
+        continue-on-error: true
         run: black --check .
 
   # No deploy job here on purpose: the hosting platform deploys from `main`.

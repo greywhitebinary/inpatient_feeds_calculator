@@ -11,7 +11,7 @@ import json
 import os
 import re
 from copy import copy
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from io import BytesIO
 from math import isfinite
 from typing import Any
@@ -510,7 +510,7 @@ def export_case_record_workbook(
                 None,
             ],
             ["Record version", CASE_RECORD_VERSION],
-            ["Saved at UTC", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")],
+            ["Saved at UTC", datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")],
             ["Record label", label],
         ]
     )

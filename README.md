@@ -105,7 +105,8 @@ round trips, and key Streamlit workflows. Each test file puts `webapp/` on
 `sys.path` itself, so they run from the root with no configuration.
 
 GitHub Actions runs these checks on pushes to `main`, pull requests targeting
-`main`, and weekly. For stylesheet checks, dependency upgrades, and the weekly
+`main`, and weekly. `ruff` and `black` are advisory there: they report, but only
+a failed test or stylesheet check turns the result red. For stylesheet checks, dependency upgrades, and the weekly
 canary, see [UI compatibility checks](docs/CALCULATION_FLOW.md#ui-compatibility-checks).
 
 ## Documentation map
